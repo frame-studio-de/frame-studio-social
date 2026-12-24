@@ -9,9 +9,9 @@ const CSS = `
 .fs-proc h3,.fs-proc p{margin:0}
 .fs-proc .fs-area{position:absolute;left:50%;top:calc(50% + 28px);transform:translate(-50%,-50%);width:min(1104px,100% - 96px);height:min(620px,100% - 176px)}
 .fs-proc .fs-area>svg{position:absolute;inset:0;width:100%;height:100%;overflow:visible}
-.fs-proc .fs-step{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:0 9%;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .28s,transform .28s,visibility 0s .28s}
+.fs-proc .fs-step{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;gap:22px;padding:0 9%;opacity:0;visibility:hidden;transform:translateY(26px);transition:opacity .16s,transform .2s,visibility 0s .2s}
 .fs-proc .fs-step[data-pos=before]{transform:translateY(-26px)}
-.fs-proc .fs-step[data-pos=on]{opacity:1;visibility:visible;transform:none;transition:opacity .5s .14s,transform .6s cubic-bezier(.22,1,.36,1) .14s}
+.fs-proc .fs-step[data-pos=on]{opacity:1;visibility:visible;transform:none;transition:opacity .45s .17s,transform .6s cubic-bezier(.22,1,.36,1) .17s}
 .fs-proc h3{font-family:var(--d);font-weight:300;font-size:clamp(58px,min(10vw,19vh),156px);line-height:.88;letter-spacing:-.04em}
 .fs-proc .fs-step p{font-family:var(--b);font-size:clamp(17px,1.45vw,20px);line-height:1.55;letter-spacing:-.012em;color:#B9B9B5;max-width:500px;text-wrap:balance}
 .fs-proc .fs-n{font-family:var(--b);font-size:14px;font-weight:500;color:#B9B9B5;font-variant-numeric:tabular-nums}
