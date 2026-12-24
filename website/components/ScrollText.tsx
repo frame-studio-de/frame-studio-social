@@ -38,7 +38,7 @@ export default function ScrollText({ text, color, style }: Props) {
                 fontSize: "clamp(44px, 7vw, 104px)",
                 lineHeight: 0.98,
                 letterSpacing: "-0.03em",
-                textWrap: "balance" as any,
+                ...({ textWrap: "balance" } as React.CSSProperties),
             }}
         >
             {words.map((w, i) => (

@@ -149,7 +149,7 @@ const MOTIF: Record<MotifName, () => JSX.Element> = { plan: Plan, reel: Reel, ch
 const CSS = `
 .fs-serv{--d:"Alumni Sans","Alumni Sans Placeholder",sans-serif;--b:Inter,"Inter Placeholder",sans-serif;color:#101010}
 .fs-serv p,.fs-serv h3{margin:0}
-.fs-stage{box-sizing:border-box;max-width:1296px;height:100%;margin:0 auto;padding:104px 48px 48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:center}
+.fs-stage{box-sizing:border-box;max-width:1200px;height:100%;margin:0 auto;padding:104px 48px 48px;display:grid;grid-template-columns:minmax(0,5fr) minmax(0,6fr);gap:clamp(40px,6vw,96px);align-items:center}
 .fs-list{list-style:none;margin:0;padding:0}
 .fs-list button{all:unset;box-sizing:border-box;cursor:pointer;display:block;width:100%;padding:clamp(5px,.9vh,10px) 0;font-family:var(--d);font-weight:300;font-size:clamp(32px,min(4vw,6.6vh),58px);line-height:1;letter-spacing:-.025em;color:#767672;transition:color .35s}
 .fs-list button:hover{color:#101010}.fs-list button:focus-visible{outline:2px solid #101010;outline-offset:4px;border-radius:4px}
