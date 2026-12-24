@@ -205,7 +205,10 @@ const hashTarget = (link: string) => {
  * @framerSupportedLayoutHeight auto
  */
 export default function GlassHeader({ items, homeLink, ctaLabel, ctaLink, startTone, style }: Props) {
-    const list = items?.length ? items : ITEMS
+    const list = React.useMemo(
+        () => (items?.length ? items : ITEMS).map((item, i) => ({ label: item.label, link: item.link || ITEMS[i]?.link || "/" })),
+        [items]
+    )
     const onCanvas = RenderTarget.current() === RenderTarget.canvas
     const root = React.useRef<HTMLDivElement>(null)
     const bar = React.useRef<HTMLDivElement>(null)
