@@ -19,7 +19,7 @@ const VERT = `attribute vec2 p;void main(){gl_Position=vec4(p,0.,1.);}`
 const FRAG = `
 precision highp float;
 uniform vec2 uRes; uniform float uTime; uniform vec2 uRot; uniform vec2 uSize;
-uniform float uDist; uniform float uGap; uniform float uLight; uniform float uIntro; uniform float uThin;
+uniform float uDist; uniform float uGap; uniform float uLight; uniform float uIntro; uniform float uThin; uniform float uShift;
 const float F=1.8;
 const float TH=.030; const float DP=.11; const float RD=.012;
 mat2 r2(float a){float c=cos(a),s=sin(a);return mat2(c,-s,s,c);}
@@ -46,7 +46,7 @@ float env(vec3 r){
 }
 float hash(vec2 p){return fract(sin(dot(p,vec2(12.9898,78.233)))*43758.5453);}
 void main(){
-  vec2 uv=(gl_FragCoord.xy-.5*uRes)/(.5*uRes.y);
+  vec2 uv=(gl_FragCoord.xy-.5*uRes)/(.5*uRes.y); uv.y+=uShift;
   float px=1./(uRes.y*.5*F);
   vec3 ro=vec3(0.,0.,uDist), rd=normalize(vec3(uv,-F));
   mat2 ry=r2(uRot.x), rx=r2(uRot.y);
@@ -153,7 +153,7 @@ function startFrame(
     const u = (n: string) => gl.getUniformLocation(prog, n)
     const U = {
         res: u("uRes"), time: u("uTime"), rot: u("uRot"), size: u("uSize"),
-        dist: u("uDist"), gap: u("uGap"), light: u("uLight"), intro: u("uIntro"), thin: u("uThin"),
+        dist: u("uDist"), gap: u("uGap"), light: u("uLight"), intro: u("uIntro"), thin: u("uThin"), shift: u("uShift"),
     }
 
     let quality = 1
@@ -182,7 +182,7 @@ function startFrame(
         const aspect = canvas.width / canvas.height
         const portrait = aspect < 0.9
         const hx = (aspect * (portrait ? 0.86 : 0.77) * BASE) / 1.8
-        const hy = ((portrait ? 0.8 : 0.72) * BASE) / 1.8
+        const hy = ((portrait ? 0.8 : 0.7) * BASE) / 1.8
         mouse.x += (target.x - mouse.x) * 0.05
         mouse.y += (target.y - mouse.y) * 0.05
         const calm = 1 - ease(0.12, 0.42, p)
@@ -197,6 +197,8 @@ function startFrame(
         gl.uniform2f(U.size, hx, hy)
         gl.uniform1f(U.dist, s.dist)
         gl.uniform1f(U.gap, s.gap)
+        // Platz für die Navigation, solange der Text zu sehen ist
+        gl.uniform1f(U.shift, (portrait ? 0.05 : 0.09) * calm)
         gl.uniform1f(U.thin, portrait ? 0.62 : 1)
         gl.uniform1f(U.light, s.light)
         gl.uniform1f(U.intro, isStatic ? 1 : ease(0.1, 1.6, time))
@@ -385,7 +387,7 @@ export default function FrameHero(props: Props) {
                         justifyContent: "center",
                         gap: "clamp(18px, 3vh, 30px)",
                         textAlign: "center",
-                        padding: "72px clamp(36px, 11vw, 260px) 24px",
+                        padding: "88px clamp(36px, 11vw, 260px) 24px",
                         boxSizing: "border-box",
                         opacity: still ? 1 : textOpacity,
                         y: still ? 0 : textY,
