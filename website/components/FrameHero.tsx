@@ -315,12 +315,15 @@ export default function FrameHero(props: Props) {
     const progress = React.useRef(0)
     const [failed, setFailed] = React.useState(false)
     const [past, setPast] = React.useState(false)
+    const [bright, setBright] = React.useState(false)
 
     const { scrollYProgress } = useScroll({ target: root, offset: ["start start", "end end"] })
     const p = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.35 })
     useMotionValueEvent(p, "change", (v) => {
         progress.current = v
         setPast(v > 0.2)
+        // Der Header liegt erst nach dem Flug durch den Rahmen auf Weiß
+        setBright(v > 0.77)
     })
 
     React.useEffect(() => {
@@ -348,6 +351,7 @@ export default function FrameHero(props: Props) {
         <div
             ref={root}
             className="fs-hero"
+            data-header-tone={bright && !still ? "light" : "dark"}
             style={{
                 ...style,
                 position: "relative",
