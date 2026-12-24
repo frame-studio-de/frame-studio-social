@@ -310,7 +310,7 @@ export default function GlassHeader({ items, homeLink, ctaLabel, ctaLink, startT
             e.preventDefault()
             el.scrollIntoView({ behavior })
             history.replaceState(null, "", "#" + link.split("#")[1])
-        } else if (link === "/" && window.location.pathname === "/") {
+        } else if (!link.includes("#") && new URL(link, window.location.href).pathname === window.location.pathname) {
             e.preventDefault()
             window.scrollTo({ top: 0, behavior })
         }
