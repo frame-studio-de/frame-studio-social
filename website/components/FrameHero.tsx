@@ -2,6 +2,7 @@ import * as React from "react"
 import { addPropertyControls, ControlType, RenderTarget } from "framer"
 import {
     motion,
+    useMotionValue,
     useMotionValueEvent,
     useReducedMotion,
     useScroll,
@@ -114,10 +115,50 @@ function pose(p: number) {
     }
 }
 
+const SWAY = 0.035
+const THIN = 0.62
+
+/** Äußere Kanten des gedrehten Rahmens auf dem Bildschirm (halbe Höhe = 1). */
+function extents(hx: number, hy: number, yaws: number[], pitch: number) {
+    const e = { x: 0, top: -9, bottom: 9 }
+    const cp = Math.cos(pitch), sp = Math.sin(pitch)
+    for (const yaw of yaws) {
+        const cy = Math.cos(yaw), sy = Math.sin(yaw)
+        for (const i of [-1, 1]) for (const j of [-1, 1]) for (const k of [-1, 1]) {
+            const a = i * (hx + 0.03), b = j * (hy + 0.03), c = k * (0.11 * THIN + 0.012)
+            const x = cy * a - sy * c
+            const z = sy * a + cy * c
+            const y = cp * b - sp * z
+            const f = 1.8 / (BASE - (sp * b + cp * z))
+            e.x = Math.max(e.x, Math.abs(x * f))
+            e.top = Math.max(e.top, y * f)
+            e.bottom = Math.min(e.bottom, y * f)
+        }
+    }
+    return e
+}
+
+/** Hochformat: Der Rahmen füllt genau die Fläche unter dem Header. */
+function fitPortrait(w: number, h: number, yaw: number, pitch: number) {
+    const top = 1 - (2 * (w < 810 ? 88 : 108)) / h
+    const bottom = -1 + (2 * (w < 810 ? 22 : 40)) / h
+    const side = (w * 0.91) / h
+    const yaws = [yaw - SWAY, yaw + SWAY]
+    let hx = (side * BASE) / 1.8
+    let hy = ((top - bottom) / 2) * (BASE / 1.8)
+    for (let i = 0; i < 6; i++) {
+        const e = extents(hx, hy, yaws, pitch)
+        hx *= side / e.x
+        hy *= (top - bottom) / (e.top - e.bottom)
+    }
+    return { hx, hy, shift: extents(hx, hy, yaws, pitch).top - top }
+}
+
 function startFrame(
     canvas: HTMLCanvasElement,
     getProgress: () => number,
     isStatic: boolean,
+    onShift: (px: number) => void,
     onFail: () => void
 ) {
     const gl = canvas.getContext("webgl", {
@@ -181,25 +222,36 @@ function startFrame(
         const time = (now - t0) / 1000
         const aspect = canvas.width / canvas.height
         const portrait = aspect < 0.9
-        const hx = (aspect * (portrait ? 0.86 : 0.77) * BASE) / 1.8
-        const hy = ((portrait ? 0.8 : 0.7) * BASE) / 1.8
         mouse.x += (target.x - mouse.x) * 0.05
         mouse.y += (target.y - mouse.y) * 0.05
         const calm = 1 - ease(0.12, 0.42, p)
-        const sway = isStatic ? 0 : Math.sin(time * 0.35) * 0.035
+        const sway = isStatic ? 0 : Math.sin(time * 0.35) * SWAY
+        const yaw = s.yaw * (portrait ? 0.8 : 1)
+        // Platz für die Navigation: am Desktop, solange der Text zu sehen ist,
+        // im Hochformat bis zum Flug durch den Rahmen
+        let hx = (aspect * 0.77 * BASE) / 1.8
+        let hy = (0.7 * BASE) / 1.8
+        let shift = 0.09 * calm
+        if (portrait) {
+            const fit = fitPortrait(canvas.clientWidth, canvas.clientHeight, yaw, s.pitch)
+            hx = fit.hx
+            hy = fit.hy
+            shift = fit.shift * (1 - ease(0.66, 0.86, p))
+        }
+        onShift(portrait ? (shift * canvas.clientHeight) / 2 : 0)
         gl.uniform2f(U.res, canvas.width, canvas.height)
         gl.uniform1f(U.time, isStatic ? 1.2 : time + 1.2)
         gl.uniform2f(
             U.rot,
-            s.yaw * (portrait ? 0.8 : 1) + (sway + mouse.x * 0.16) * calm,
+            yaw + (sway + mouse.x * 0.16) * calm,
             s.pitch + mouse.y * 0.09 * calm
         )
         gl.uniform2f(U.size, hx, hy)
         gl.uniform1f(U.dist, s.dist)
-        gl.uniform1f(U.gap, s.gap)
-        // Platz für die Navigation, solange der Text zu sehen ist
-        gl.uniform1f(U.shift, (portrait ? 0.05 : 0.09) * calm)
-        gl.uniform1f(U.thin, portrait ? 0.62 : 1)
+        // Am Handy kürzere Ecken, damit Text und Knöpfe frei bleiben
+        gl.uniform1f(U.gap, s.gap * (portrait ? 1.17 : 1))
+        gl.uniform1f(U.shift, shift)
+        gl.uniform1f(U.thin, portrait ? THIN : 1)
         gl.uniform1f(U.light, s.light)
         gl.uniform1f(U.intro, isStatic ? 1 : ease(0.1, 1.6, time))
         gl.drawArrays(gl.TRIANGLES, 0, 3)
@@ -280,6 +332,8 @@ const CSS = `
 .fs-hero a.fs-2{color:#fff;border-color:rgba(255,255,255,.28)}.fs-hero a.fs-2:hover{background:#fff;color:#101010}
 .fs-hero a:focus-visible{outline:2px solid #fff;outline-offset:4px}
 @media(max-width:809px){.fs-hero .fs-btns{flex-direction:column;width:100%;max-width:280px}.fs-hero a{text-align:center}}
+@media(max-width:809px) and (max-height:760px){.fs-hero h1{font-size:40px}.fs-hero .fs-text{gap:14px!important;padding:112px 40px 44px!important}.fs-hero .fs-sub{font-size:15px;line-height:1.5}.fs-hero .fs-btns{gap:10px;max-width:248px}.fs-hero a{font-size:16px;padding:10px 20px;border-radius:14px}}
+@media(max-width:809px) and (max-height:620px){.fs-hero h1{font-size:36px}.fs-hero .fs-eye{display:none}.fs-hero .fs-text{padding:104px 34px 40px!important}.fs-hero a{padding:7px 18px}}
 `
 
 interface Props {
@@ -317,6 +371,9 @@ export default function FrameHero(props: Props) {
     const [past, setPast] = React.useState(false)
     const [bright, setBright] = React.useState(false)
 
+    // Der Claim sitzt in der Mitte des Rahmens
+    const claimY = useMotionValue(0)
+
     const { scrollYProgress } = useScroll({ target: root, offset: ["start start", "end end"] })
     const p = useSpring(scrollYProgress, { stiffness: 140, damping: 32, mass: 0.35 })
     useMotionValueEvent(p, "change", (v) => {
@@ -332,6 +389,7 @@ export default function FrameHero(props: Props) {
             canvas.current,
             () => (still ? 0 : progress.current),
             still,
+            (px) => claimY.set(px),
             () => setFailed(true)
         )
     }, [still])
@@ -382,6 +440,7 @@ export default function FrameHero(props: Props) {
                     <motion.div style={{ position: "absolute", inset: 0, background: "#fff", opacity: fallbackLight }} />
                 )}
                 <motion.div
+                    className="fs-text"
                     style={{
                         position: "absolute",
                         inset: 0,
@@ -425,6 +484,7 @@ export default function FrameHero(props: Props) {
                             placeItems: "center",
                             padding: "0 12vw",
                             opacity: claimOpacity,
+                            y: claimY,
                             scale: claimScale,
                             pointerEvents: "none",
                         }}
