@@ -91,7 +91,7 @@ const CSS = `
 .fs-ai .fs-build{display:grid;grid-template-columns:minmax(0,1fr) 196px;gap:28px;align-items:center}
 .fs-ai .fs-code{display:grid;gap:11px;align-content:center}.fs-ai .fs-code i{height:7px;border-radius:4px;background:#5c5c59}.fs-ai .fs-code i:nth-child(3n+1){background:#DADAD6}
 .fs-ai .fs-mobile{box-sizing:border-box;background:#fff;color:#101010;border-radius:26px;padding:24px 16px 18px;display:grid;gap:11px;font-size:14px}
-.fs-ai .fs-mobile p{display:flex;gap:8px;align-items:center}.fs-ai .fs-mobile .fs-room{aspect-ratio:4/3}
+.fs-ai .fs-mobile p{display:flex;gap:8px;align-items:center}.fs-ai .fs-mobile .fs-dish{justify-content:space-between;gap:6px;white-space:nowrap;letter-spacing:-.02em}.fs-ai .fs-plate{display:block;width:100%;height:auto;border-radius:10px}
 .fs-ai .fs-mobile strong{margin-top:4px;background:#101010;color:#fff;border-radius:10px;padding:12px 8px;text-align:center;font-weight:500}
 .fs-ai .fs-help{list-style:none;display:grid;grid-template-columns:repeat(3,1fr);gap:40px;margin:128px 0 0!important}
 .fs-ai .fs-help li{border-top:1px solid #101010;padding-top:24px;display:grid;gap:14px;align-content:start}
@@ -191,8 +191,8 @@ const TASKS: Task[] = [
         scene: "app",
         title: "Eigene Apps bauen",
         headline: "Du beschreibst die App.\nDie KI baut sie.",
-        steps: "Versteht, was dein Team braucht\nEntwirft die Oberfläche\nSchreibt den Code\nTestet und bessert nach",
-        check: "Du testest mit. Wir prüfen Sicherheit und Datenschutz, bevor dein Team startet.",
+        steps: "Versteht, was du vorhast\nEntwirft die Oberfläche\nSchreibt den Code\nTestet und bessert nach",
+        check: "Du testest mit. Wir prüfen Sicherheit und Datenschutz, bevor die App startet.",
     },
 ]
 const HELP: Help[] = [
@@ -299,19 +299,30 @@ function Data() {
     )
 }
 
+function Plate() {
+    return (
+        <svg className="fs-plate" viewBox="0 0 164 110" aria-hidden="true">
+            <rect width="164" height="110" fill="#cfcfca" /><ellipse cx="86" cy="62" rx="46" ry="45" fill="#a9a9a4" /><circle cx="82" cy="55" r="45" fill="#fff" /><circle cx="82" cy="55" r="33" fill="#e6e6e2" /><circle cx="82" cy="55" r="29" fill="#77777a" />
+            <path d="M64 58c6-16 24-18 30-6 4 9-8 15-14 9-5-6 3-12 8-8" fill="none" stroke="#f4f4f1" strokeWidth="3.5" strokeLinecap="round" />
+            <path d="M94 67q8-1 9-9q-9 0-9 9zM68 41q2-7 9-7q-1 8-9 7z" fill="#2b2b2b" />
+            <path d="M146 24v62M142 24v14q0 5 4 5t4-5V24M18 24q-6 8-5 24h5v38" fill="none" stroke="#fff" strokeWidth="2.6" strokeLinecap="round" />
+        </svg>
+    )
+}
+
 function App() {
     const code = [58, 82, 44, 70, 90, 36, 64, 78, 52, 86, 40, 68]
     return (
         <div className="fs-s-app">
-            <p className="fs-bub fs-a" style={at(0.3)}>Mein Team soll Baustellen per Foto dokumentieren. Am Ende kommt ein Bericht heraus.</p>
+            <p className="fs-bub fs-a" style={at(0.3)}>Unsere Gäste sollen ihr Mittagessen vorbestellen. Die Küche sieht jede Bestellung sofort.</p>
             <div className="fs-build">
                 <div className="fs-code" aria-hidden="true">{code.map((w, i) => <i key={i} className="fs-type" style={at(1.5 + i * 0.22, { width: `${w * 0.8}%`, marginLeft: `${[0, 8, 16, 16, 8, 0][i % 6]}%` })} />)}</div>
                 <div className="fs-mobile">
-                    <h5 className="fs-a" style={at(1.7)}>Baustelle Süd</h5>
-                    <div className="fs-shot fs-a" style={at(2.1)}><Room t={2.6} /></div>
-                    <p className="fs-a" style={at(2.7)}><Tick />Boden verlegt</p>
-                    <p className="fs-a" style={at(3)}><Tick />Material geliefert</p>
-                    <strong className="fs-a" style={at(3.5)}>Bericht erstellen</strong>
+                    <h5 className="fs-a" style={at(1.7)}>Mittagstisch</h5>
+                    <div className="fs-shot fs-a" style={at(2.1)}><Plate /></div>
+                    <p className="fs-dish fs-a" style={at(2.7)}><span>Kürbissuppe</span><span>7,50 €</span></p>
+                    <p className="fs-dish fs-a" style={at(3)}><span>Pasta mit Pesto</span><span>9,80 €</span></p>
+                    <strong className="fs-a" style={at(3.5)}>Für 12:30 Uhr bestellen</strong>
                 </div>
             </div>
             <p className="fs-tag fs-a" style={at(4.6)}><Tick />Getestet</p>
