@@ -499,9 +499,9 @@ export default function FrameHero(props: Props) {
 
 FrameHero.defaultProps = {
     eyebrow: "Frame Studio · Lörrach und Umgebung",
-    headline: "Social Media für Unternehmen, die professionell sichtbar werden wollen.",
+    headline: "Wir geben deiner Marke einen Rahmen und eine Stimme.",
     subline:
-        "Wir planen und produzieren Inhalte und betreuen deinen Auftritt. Dazu gestalten wir Websites und richten passende KI‑Workflows ein.",
+        "Wir betreuen deine Social-Media-Kanäle und schalten Anzeigen. Dazu gestalten wir Websites, bauen Onlineshops auf und richten KI für dich ein.",
     primaryLabel: "Kostenloses Erstgespräch",
     primaryLink: "#kontakt",
     secondaryLabel: "Leistungen ansehen",
