@@ -322,7 +322,7 @@ function App() {
                     <div className="fs-shot fs-a" style={at(2.1)}><Plate /></div>
                     <p className="fs-dish fs-a" style={at(2.7)}><span>Kürbissuppe</span><span>7,50 €</span></p>
                     <p className="fs-dish fs-a" style={at(3)}><span>Pasta mit Pesto</span><span>9,80 €</span></p>
-                    <strong className="fs-a" style={at(3.5)}>Für 12:30 Uhr bestellen</strong>
+                    <strong className="fs-a" style={at(3.5)}>Vorbestellen</strong>
                 </div>
             </div>
             <p className="fs-tag fs-a" style={at(4.6)}><Tick />Getestet</p>
