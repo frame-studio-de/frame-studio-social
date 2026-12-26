@@ -257,7 +257,7 @@ function Offer() {
                 <h5>Angebot <small>Entwurf</small></h5>
                 {rows.map(([n, p], i) => <p key={n} className="fs-a" style={at(2.9 + i * 0.28)}><span>{n}</span><span>{p}</span></p>)}
                 <p className="fs-sum fs-a" style={at(3.8)}><span>Summe netto</span><span>6.880 €</span></p>
-                <p className="fs-date fs-a" style={at(4.2)}>Möglicher Start: Dienstag, 9. März</p>
+                <p className="fs-date fs-a" style={at(4.2)}>Start möglich: Di, 9. März</p>
                 <p className="fs-date fs-a" style={at(5)}>Rückfrage: Soll die Wanne raus?</p>
             </div>
         </div>
