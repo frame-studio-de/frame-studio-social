@@ -133,7 +133,9 @@ function Ads({ media }: MotifProps) {
         <svg viewBox="0 0 500 500">
             <rect x="34" y="36" width="432" height="60" rx="30" fill="#1b1b1b" stroke={line} />
             <g fill="none" stroke="#B9B9B5" strokeWidth="2.4" strokeLinecap="round"><circle cx="64" cy="64" r="8.5" /><path d="M70.5 70.5l7 7" /></g>
-            <text x="92" y="73" className="fs-s fs-query" fontSize="21" fill="#fff">vasen aus ton</text>
+            <text x="92" y="73" className="fs-s fs-query" fontSize="21" fill="#fff">
+                {Array.from("vasen aus ton").map((c, i) => <tspan key={i} style={{ animationDelay: `${(0.25 + i * 0.07).toFixed(2)}s` }}>{c}</tspan>)}
+            </text>
             <g className="fs-rise" style={{ animationDelay: "1.2s" }}>
                 <rect x="34" y="110" width="432" height="98" rx="18" fill="#fff" />
                 <text x="56" y="142" className="fs-s" fontSize="17" fill="#595959">Google · Anzeige</text>
@@ -337,7 +339,7 @@ const CSS = `
 .fs-play .fs-m[data-on=true] .fs-rec{animation:fs-blink 1.4s steps(2,jump-none) infinite}
 .fs-play .fs-m[data-on=true] .fs-focus{animation:fs-focus .6s cubic-bezier(.22,1,.36,1) both}
 .fs-play .fs-m[data-on=true] .fs-title span{animation:fs-up .5s cubic-bezier(.22,1,.36,1) both}
-.fs-play .fs-m[data-on=true] .fs-query{animation:fs-type .9s steps(13) .25s both}
+.fs-play .fs-m[data-on=true] .fs-query tspan{animation:fs-key .01s linear both}
 .fs-play .fs-m[data-on=true] .fs-rise{animation:fs-up .6s cubic-bezier(.22,1,.36,1) both}
 .fs-play .fs-m[data-on=true] .fs-curve{stroke-dasharray:1;animation:fs-draw 1.4s cubic-bezier(.4,0,.2,1) 2.5s both}
 .fs-play .fs-m[data-on=true] .fs-b1{animation:fs-b1 6s ease-in-out 2.6s infinite}
@@ -369,6 +371,7 @@ const CSS = `
 @keyframes fs-pop{from{opacity:0;transform:scale(.7)}}
 @keyframes fs-up{from{opacity:0;transform:translateY(16px)}}
 @keyframes fs-fade{from{opacity:0}}
+@keyframes fs-key{from{fill-opacity:0}to{fill-opacity:1}}
 @keyframes fs-type{from{clip-path:inset(0 100% 0 0)}to{clip-path:inset(0)}}
 @keyframes fs-draw{from{stroke-dashoffset:1}to{stroke-dashoffset:0}}
 @keyframes fs-scroll{0%,12%{transform:translateY(0)}88%,100%{transform:translateY(-225px)}}
