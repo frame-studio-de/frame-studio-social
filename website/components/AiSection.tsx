@@ -119,6 +119,7 @@ const CSS = `
 @keyframes fs-ai-c{from{opacity:0;transform:translate(var(--cx),var(--cy))}}
 .fs-ai .fs-c:nth-child(1){--cx:-18px;--cy:-18px}.fs-ai .fs-c:nth-child(2){--cx:18px;--cy:-18px}.fs-ai .fs-c:nth-child(3){--cx:18px;--cy:18px}.fs-ai .fs-c:nth-child(4){--cx:-18px;--cy:18px}
 @media(max-width:1020px){.fs-ai .fs-sheet{grid-template-columns:minmax(0,1fr);grid-template-rows:auto auto auto 1fr}.fs-ai .fs-art{grid-column:1;grid-row:auto;min-height:0;margin-top:32px}.fs-ai .fs-check{align-self:end}}
+@media(max-width:374px){.fs-ai .fs-two{font-size:45px}}
 @media(max-width:809px){
 .fs-ai .fs-ai-body{padding:48px 20px 104px}
 .fs-ai .fs-head{grid-template-columns:minmax(0,1fr);gap:18px}
